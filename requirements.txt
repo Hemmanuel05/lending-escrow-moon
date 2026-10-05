@@ -1,0 +1,2 @@
+solc==0.8.16
+solidity-test-utils==0.1.0
