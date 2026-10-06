@@ -4,4 +4,4 @@ A modular, production-ready decentralized lending and escrow protocol with compr
 
 ## Updates
 
-Commit 2
+Commit 5
