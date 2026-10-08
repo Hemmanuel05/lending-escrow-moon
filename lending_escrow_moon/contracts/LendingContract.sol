@@ -1,22 +1,21 @@
-```solidity
-// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "../interfaces/IERC20.sol";
+import "openzeppelin-contracts/token/ERC20/IERC20.sol";
 
 contract LendingContract {
-    IERC20 public collateralToken;
+    IERC20 public token;
 
-    constructor(address _collateralToken) {
-        collateralToken = IERC20(_collateralToken);
+    constructor(address _token) public {
+        token = IERC20(_token);
     }
 
-    function depositCollateral(uint256 amount) public {
-        collateralToken.transferFrom(msg.sender, address(this), amount);
+    function deposit(uint256 amount) public {
+        require(token.transferFrom(msg.sender, address(this), amount), 'Transfer failed');
+        // Lending logic goes here
     }
 
-    function withdrawCollateral(uint256 amount) public {
-        collateralToken.transfer(msg.sender, amount);
+    function withdraw(uint256 amount) public {
+        require(token.transfer(msg.sender, amount), 'Transfer failed');
+        // Withdrawal logic goes here
     }
 }
-```
